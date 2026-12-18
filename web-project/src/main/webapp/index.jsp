@@ -14,5 +14,6 @@
 			<a href="WelcomeCtl">Click to enter Web Site</a>
 
 		</h1>
+		</div>
 </body>
 </html>

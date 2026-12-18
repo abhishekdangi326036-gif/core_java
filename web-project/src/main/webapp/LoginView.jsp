@@ -6,14 +6,14 @@
 <title>Insert title here</title>
 </head>
 <body>
-<%@ include file="Header.jsp"%>
+	<%@ include file = "Header.jsp" %>
 	<%
 	String _succ = (String) request.getAttribute("successMsg");
 	String _err = (String) request.getAttribute("errorMsg");
 	%>
 	<div align="center">
 		<h1>Login View</h1>
-		
+
 		<h2 style="color: green"><%=_succ != null ? _succ : ""%></h2>
 		<h2 style="color: red"><%=_err != null ? _err : ""%></h2>
 
@@ -43,10 +43,13 @@
 					<td><input type="submit" name="operation" value="signIn"></td>
 
 				</tr>
-
+				<tr>
+					<th></th>
+					<td><a href="ForgetPasswordCtl">forget your password ?</a></td>
+				</tr>
 			</table>
-			
-			
+
+
 
 		</form>
 
@@ -58,6 +61,6 @@
 
 
 
-<%@ include file="Footer.jsp"%>
+	<%@ include file="Footer.jsp"%>
 </body>
 </html>

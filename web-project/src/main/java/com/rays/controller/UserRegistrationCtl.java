@@ -40,7 +40,7 @@ public class UserRegistrationCtl extends HttpServlet {
 	String dob = request.getParameter("dob");
 	
 	
-	System.out.println(fn + "\n" + ln + "\n" + lgn + "\n" + pwd + "\n" + dob);
+	//System.out.println(fn + "\n" + ln + "\n" + lgn + "\n" + pwd + "\n" + dob);
 
 	
 	try {
