@@ -26,7 +26,7 @@
 	<a href="LoginCtl?operation=logout">Logout</a> |
 	<a href="#">Add User</a> |
 	<a href="UserListCtl.do">User List</a> |
-	
+
 
 	<%
 	} else {
@@ -39,7 +39,8 @@
 	%>
 
 	<a href="WelcomeCtl">Home</a> |
-	<a href="MarksheetCtl">Marksheet</a>
+	<a href="MarksheetCtl">Marksheet</a> |
+	<a href="MarksheetListCtl">Marksheet List</a>
 
 	<br>
 

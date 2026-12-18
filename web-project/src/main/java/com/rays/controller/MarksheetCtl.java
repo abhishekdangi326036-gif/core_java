@@ -35,7 +35,7 @@ public class MarksheetCtl extends HttpServlet {
 		String rollNo = request.getParameter("rollNo");
 		String name = request.getParameter("name");
 		String phy = request.getParameter("physics");
-		String che = request.getParameter("chemestry");
+		String che = request.getParameter("chemistry");
 		String maths = request.getParameter("maths");
 		
 		

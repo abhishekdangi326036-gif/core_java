@@ -45,8 +45,8 @@
 			</tr>
 
 			<tr>
-				<th>Chemestry</th>
-				<td><input type="number" name="chemestry" value=""
+				<th>Chemistry</th>
+				<td><input type="number" name="chemistry" value=""
 					placeholder="enter your number"></td>
 
 
