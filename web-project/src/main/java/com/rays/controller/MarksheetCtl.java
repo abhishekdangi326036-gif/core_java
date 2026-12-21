@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import com.rays.bean.MarksheetBean;
 import com.rays.model.MarksheetModel;
+import com.rays.util.ServletUtility;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -12,7 +13,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/MarksheetCtl")
+@WebServlet("/MarksheetCtl.do")
 public class MarksheetCtl extends HttpServlet {
 
 	@Override
@@ -21,8 +22,7 @@ public class MarksheetCtl extends HttpServlet {
 
 		System.out.println("get");
 
-		RequestDispatcher rd = request.getRequestDispatcher("Marksheet.jsp");
-		rd.forward(request, response);
+		ServletUtility.forward("Marksheet.jsp", request, response);
 	}
 
 	@Override
@@ -37,8 +37,6 @@ public class MarksheetCtl extends HttpServlet {
 		String phy = request.getParameter("physics");
 		String che = request.getParameter("chemistry");
 		String maths = request.getParameter("maths");
-		
-		
 
 		try {
 
@@ -54,17 +52,14 @@ public class MarksheetCtl extends HttpServlet {
 			System.out.println("Chemistry = " + che);
 			System.out.println("Maths = " + maths);
 			System.out.println("Name = " + name);
-			
+
 			request.setAttribute("successMsg", "user data add successfully");
 		} catch (Exception e) {
 			request.setAttribute("errorMsg", e.getMessage());
 			e.printStackTrace();
 		}
-	
 
-		RequestDispatcher rd = request.getRequestDispatcher("Marksheet.jsp");
-		rd.forward(request, response);
-
+		ServletUtility.forward("Marksheet.jsp", request, response);
 	}
 
 }

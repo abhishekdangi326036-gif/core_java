@@ -26,7 +26,7 @@
 		<h2 style="color: red">
 			<%=errorMsg != null ? errorMsg : ""%>
 		</h2>
-		
+
 		<h2 style="color: green">
 			<%=succesMsg != null ? succesMsg : ""%>
 		</h2>
@@ -52,13 +52,13 @@
 					<th>Last Name</th>
 					<th>Login</th>
 					<th>DOB</th>
-				</tr>
+					<th>Edit</th>
 
-				<%
-				while (it.hasNext()) {
-					UserBean bean = it.next();
-				%>
-
+					<%
+					while (it.hasNext()) {
+						UserBean bean = it.next();
+					%>
+				
 				<tr align="center" style="background: lightgrey;">
 					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
@@ -67,6 +67,7 @@
 					<td><%=bean.getLastName()%></td>
 					<td><%=bean.getLogin()%></td>
 					<td><%=bean.getDob()%></td>
+					<td><a href="UserCtl?id=<%=bean.getId()%>">Edit</a></td>
 				</tr>
 				<%
 				}

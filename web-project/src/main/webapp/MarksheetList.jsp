@@ -24,7 +24,7 @@
 	<div align="center">
 		<h1>Marksheet List</h1>
 
-		<form action="MarksheetListCtl" method="post">
+		<form action="MarksheetListCtl.do" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 
 			<table>
@@ -43,7 +43,8 @@
 			<table border="1px" width="100%">
 
 				<tr style="background: skyblue;">
-					<th>delete</th>
+					<th><input type="checkbox" onclick="checkAll(this)">
+						Select All</th>
 					<th>S No.</th>
 					<th>Roll No</th>
 					<th>Name</th>
@@ -61,12 +62,14 @@
 				<tr align="center" style="background: lightgrey;">
 					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
+
 					<td><%=index++%></td>
 					<td><%=bean.getRoll_no()%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getPhysics()%></td>
 					<td><%=bean.getChemistry()%></td>
 					<td><%=bean.getMaths()%></td>
+
 				</tr>
 				<%
 				}
@@ -80,12 +83,24 @@
 					<td><input type="submit" name="operation"
 						<%=pageNo == 1 ? "disabled" : ""%> value="previous"></td>
 					<td align="center"><input type="submit" name="operation"
-						value="delete"></td>
+						value="delete"
+						onclick="return confirm('Are you sure you want to delete?')"></td>
 					<td align="right"><input type="submit" name="operation"
 						value="next" <%=list.size() < 5 ? "disabled" : ""%>></td>
+
 				</tr>
 
 			</table>
+
+			<script>
+				function checkAll(source) {
+					var checkboxes = document.getElementsByName("ids");
+
+					for (var i = 0; i < checkboxes.length; i++) {
+						checkboxes[i].checked = source.checked;
+					}
+				}
+			</script>
 
 		</form>
 

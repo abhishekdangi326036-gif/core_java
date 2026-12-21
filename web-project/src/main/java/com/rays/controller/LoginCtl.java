@@ -20,15 +20,16 @@ public class LoginCtl extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		System.out.println("doGet");
-		
+
 		String op = request.getParameter("operation");
 		System.out.println("op === " + op);
 
 		if (op != null) {
 			HttpSession session = request.getSession();
 			session.invalidate();
+			request.setAttribute("successMsg", "User Logout Successfully");
 		}
-		
+
 		RequestDispatcher rd = request.getRequestDispatcher("LoginView.jsp");
 		rd.forward(request, response);
 	}
@@ -44,25 +45,25 @@ public class LoginCtl extends HttpServlet {
 		String password = request.getParameter("password");
 
 		bean = model.authenticate(login, password);
-		
+
 		HttpSession session = request.getSession();
 
 		if (bean != null) {
-		    System.out.println("Login Successful");
-		    //request.setAttribute("successMsg", "user registered successfully");
-		  // git 3  request.setAttribute("user", bean);
-		    session.setAttribute("user", bean);  
-		    
-		   // session.setMaxInactiveInterval(30);
+			System.out.println("Login Successful");
+			// request.setAttribute("successMsg", "user registered successfully");
+			// git 3 request.setAttribute("user", bean);
+			session.setAttribute("user", bean);
+
+			// session.setMaxInactiveInterval(30);
 //			RequestDispatcher rd = request.getRequestDispatcher("WelcomeView.jsp");
 //			rd.forward(request, response);
-		    response.sendRedirect("WelcomeCtl");
-		    
-		    return;
-		    
+			response.sendRedirect("WelcomeCtl");
+
+			return;
+
 		} else {
-		    System.out.println("Invalid Login ID or Password");
-		    request.setAttribute("errorMsg", "user registered error");
+			System.out.println("Invalid Login ID or Password");
+			request.setAttribute("errorMsg", "user registered error");
 		}
 
 		RequestDispatcher rd = request.getRequestDispatcher("LoginView.jsp");
